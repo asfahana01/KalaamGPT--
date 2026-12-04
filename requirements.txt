@@ -6,3 +6,4 @@ chromadb>=0.5,<2.0
 sentence-transformers>=3.0,<6.0
 
 PyMuPDF4LLM>=0.0.17,<1.0
+gunicorn>=23.0.0
