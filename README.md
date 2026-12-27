@@ -37,9 +37,11 @@ KalaamGPT is a Flask application that retrieves passages from a local collection
 
 Retrieved passages are supplied as context, but the current response API does not return source citations or passage metadata. A RAG response is not a guarantee of factual accuracy.
 
-## Screenshots
 
-Screenshots are not currently included in the repository. This section is a placeholder for genuine captures of the landing page, signed-in chat, and avatar experience; no mock screenshots are presented as product captures.
+## Application Screenshot
+
+### 1. Home Page
+![KalaamGPT Home Page](screenshots/home.png)
 
 ## Architecture
 
