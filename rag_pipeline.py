@@ -46,7 +46,13 @@ def _generate_answer(messages):
         model=os.getenv("GROQ_MODEL", "openai/gpt-oss-20b"),
         messages=messages
     )
-    return response.choices[0].message.content
+    try:
+        content = response.choices[0].message.content
+    except (AttributeError, IndexError, TypeError) as exc:
+        raise RuntimeError("Groq returned an unexpected response.") from exc
+    if not isinstance(content, str) or not content.strip():
+        raise RuntimeError("Groq returned an empty or invalid response.")
+    return content
 
 
 def ask_kalam(user_question):

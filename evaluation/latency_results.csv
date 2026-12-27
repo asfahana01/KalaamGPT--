@@ -1,0 +1,25 @@
+row_type,query_index,query,status,error,embedding_ms,retrieval_ms,generation_ms,total_ms,metric,sample_count,average_ms,median_ms,minimum_ms,maximum_ms
+query,1,What was Kalam's vision for India?,ok,,14.7,40.42,1471.81,1526.96,,,,,,
+query,2,What did Kalam say about failure?,ok,,7.65,3.82,907.73,919.23,,,,,,
+query,3,How can youth contribute to nation building?,ok,,15.25,3.37,2101.06,2119.69,,,,,,
+query,4,What is Kalam's PURA vision?,ok,,11.6,4.86,4097.36,4113.84,,,,,,
+query,5,What did Kalam believe about education?,ok,,8.72,4.19,18105.81,18118.75,,,,,,
+query,6,What is Kalam's view of science?,ok,,22.61,3.96,20369.29,20395.89,,,,,,
+query,7,How should India become a developed nation?,ok,,16.35,4.65,15107.87,15128.89,,,,,,
+query,8,What is Kalam's message for students?,ok,,17.09,4.54,20314.63,20336.28,,,,,,
+query,9,What did Kalam say about dreams?,ok,,13.25,2.72,19333.1,19349.09,,,,,,
+query,10,How did Kalam view hard work?,ok,,16.18,4.75,12914.4,12935.36,,,,,,
+query,11,What role does creativity play in development?,ok,,14.46,4.04,17835.38,17853.9,,,,,,
+query,12,What is Kalam's vision for Indian agriculture?,ok,,18.35,3.72,19675.19,19697.28,,,,,,
+query,13,How can technology serve society?,ok,,8.32,4.37,18489.85,18502.56,,,,,,
+query,14,What did Kalam say about leadership?,ok,,18.67,4.84,15557.46,15581.0,,,,,,
+query,15,What is the importance of self-confidence?,ok,,11.18,5.3,16531.18,16547.69,,,,,,
+query,16,How should teachers inspire students?,ok,,9.75,5.43,19017.71,19032.92,,,,,,
+query,17,What did Kalam believe about teamwork?,ok,,19.31,6.28,19656.18,19681.79,,,,,,
+query,18,How can innovation improve India?,ok,,9.0,3.86,16078.01,16090.91,,,,,,
+query,19,What is Kalam's message on responsibility?,ok,,11.08,4.31,20689.22,20704.63,,,,,,
+query,20,How did Kalam describe national transformation?,ok,,17.87,5.34,13026.54,13049.81,,,,,,
+summary,,,,,,,,,local_query_embedding,20,14.07,14.58,7.65,22.61
+summary,,,,,,,,,local_chroma_retrieval,20,6.24,4.46,2.72,40.42
+summary,,,,,,,,,external_groq_generation,20,14563.99,17183.28,907.73,20689.22
+summary,,,,,,,,,combined_end_to_end,20,14584.32,17200.79,919.23,20704.63

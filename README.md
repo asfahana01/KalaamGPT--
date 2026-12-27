@@ -134,6 +134,16 @@ The standard chat sends the current question and retrieved context, not prior tu
 │   ├── did_avatar.py
 │   ├── speech_to_text.py
 │   └── text_to_speech.py
+├── scripts/
+│   ├── evaluate_rag.py
+│   ├── knowledge_word_count.py
+│   └── latency_benchmark.py
+├── evaluation/
+│   ├── rag_dataset.json
+│   ├── rag_evaluation.json
+│   ├── knowledge_word_count.json
+│   ├── latency_results.csv
+│   └── pytest_report.xml
 ├── static/
 │   ├── README.md
 │   ├── avatar.css
@@ -152,6 +162,11 @@ The standard chat sends the current question and retrieved context, not prior tu
 │   └── signup.html
 └── tests/
     ├── README.md
+    ├── conftest.py
+    ├── test_auth.py
+    ├── test_conversations.py
+    ├── test_rag.py
+    ├── test_rag_pipeline.py
     └── test_did_avatar.py
 ```
 
@@ -274,6 +289,8 @@ Open [http://localhost:5000](http://localhost:5000). The script starts Flask's b
 | `GET`, `PUT`, `DELETE` | `/api/conversations/<conversation_id>` | Read, rename, or delete an owned conversation | Signed in |
 | `GET` | `/api/conversations/<conversation_id>/messages` | List messages in an owned conversation | Signed in |
 | `POST` | `/chat` | Retrieve context, generate an answer, and persist the exchange | Signed in |
+| `POST` | `/chat` | Accept `multipart/form-data` with `message`, optional `conversation_id`, and `image` for image chat | Signed in |
+| `POST` | `/api/classify-image` | Validate and classify an uploaded image with the optional CNN model | Signed in |
 | `POST` | `/api/avatar/chat` | Generate an avatar response with recent conversation history | Signed in |
 | `GET` | `/api/health` | Return `{"status":"ok"}` | Public |
 
@@ -293,15 +310,35 @@ The visual avatar is a still image plus a looping prerecorded video. The video i
 
 The `services/did_avatar.py` module contains a D-ID API client, but the Flask route and browser avatar do not call it. Likewise, the speech sanitization and speech-text cleanup helpers in `services/` are not currently connected to the active chat flow. Do not treat these helpers as an enabled live-avatar or provider-backed feature.
 
+## Image and CNN status
+
+The current checkout has no image-upload UI, image API, CNN service/model/training script, dataset, or vision-provider integration. The composer supports text and browser speech only; CNN and image chat are deferred and are not part of this test scope.
+
 ## Tests
 
-Run the committed unit tests from the repository root:
+Run the pytest suite and generate a test report:
 
 ```bash
-python -m unittest discover -s tests -v
+python -m pytest tests -q --junitxml=evaluation/pytest_report.xml
 ```
 
-The tests in `tests/` mock the D-ID HTTP requests and validate request construction and provider-error handling; they do not call the external service. Additional auth/chat checks are kept in `scratch/`, not the default test suite. Those scripts import the app and RAG pipeline, so they require the Python dependencies, `GROQ_API_KEY`, and a local ChromaDB collection to be available.
+Latest run: **28 passed, 0 failed, 0 skipped**. Authentication, conversation, and route tests use temporary SQLite databases. Isolated RAG unit tests substitute dependency fakes; their results are not used as retrieval or latency metrics. One live `ask_kalam` request and 20 live benchmark requests were also run separately. The test report is saved at [`evaluation/pytest_report.xml`](evaluation/pytest_report.xml).
+
+Additional evaluation commands:
+
+```bash
+python scripts/knowledge_word_count.py
+python scripts/evaluate_rag.py
+python scripts/latency_benchmark.py
+```
+
+Latest corpus verification: **271,360 whitespace-delimited tokens** in the only file directly read by ingestion, `knowledge_base/kalam_data.txt` (1,675,867 characters). The input is split with `str.split()` and chunked into 300-word windows with 50-word overlap; this produces **325,610 chunk tokens**, including **54,250 repeated overlap tokens**. All 1,086 generated chunks exactly match the `kalam_knowledge` ChromaDB collection; it contains no empty or exact-duplicate documents. The prior 1.6-million-word claim is not supported.
+
+The actual 5-question exact-passage retrieval evaluation measured **Precision@3 0.000, Recall@3 0.000, MRR 0.000**. Relevance means the returned chunk ID contains one of the dataset's listed expected passages; this is a strict, small evaluation set, not a general semantic-accuracy claim. Full top-3 chunks and labels are in [`evaluation/rag_evaluation.json`](evaluation/rag_evaluation.json).
+
+The actual 20-query live latency run measured (ms, average / median / min / max): local query embedding **14.07 / 14.58 / 7.65 / 22.61**; local Chroma retrieval **6.24 / 4.46 / 2.72 / 40.42**; external Groq generation **14,563.99 / 17,183.28 / 907.73 / 20,689.22**; combined end-to-end **14,584.32 / 17,200.79 / 919.23 / 20,704.63**. Individual measurements and summary rows are in [`evaluation/latency_results.csv`](evaluation/latency_results.csv).
+
+Windows Code Integrity events 3033 and 3077 identified the exact prior FastEmbed failure: `py_rust_stemmers.cp312-win_amd64.pyd`, imported through FastEmbed's sparse BM25 module, was denied because it did not meet the enterprise signing-level requirements. The failure is not reproducible in the current system or project-venv Python: FastEmbed initializes and returns 384-dimensional embeddings in both. No policy was disabled or bypassed. If it recurs, use an IT-approved Python runtime/package build or have the endpoint administrator review the denied extension; do not weaken Application Control.
 
 ## Troubleshooting
 

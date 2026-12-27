@@ -2,22 +2,31 @@
 
 [Back to the project README](../README.md)
 
-## Purpose
+## Coverage
 
-This directory holds the committed automated unit tests. Tests currently focus on the standalone D-ID helper's request construction and provider error handling.
+The pytest suite covers:
 
-## Contents
+- Authentication: registration, duplicate registration, valid/invalid login, password hashes, protected routes, logout, and user isolation.
+- Conversations: health and chat routes, automatic titles, history/message persistence, rename/delete, ownership, and avatar history.
+- RAG: empty/invalid input, mocked app-level generation, and isolated pipeline tests for embedding, top-3 retrieval, context construction, missing collection, dependency failures, and unexpected model responses.
+- D-ID helper: mocked HTTP request construction and provider-error handling.
 
-| File | Coverage |
-|---|---|
-| [`test_did_avatar.py`](test_did_avatar.py) | Uses mocked HTTP responses to check talk creation payloads, URL-escaped IDs, malformed credentials, and safe classification of provider errors. No live D-ID request is made. |
+The image upload/vision feature is not present in the current Flask routes or chat composer, so no image-chat integration test is run. CNN and TensorFlow are outside this test scope.
 
-## Running and maintenance
+## Run and report
 
-Run from the repository root:
+From the repository root:
 
 ```bash
-python -m unittest discover -s tests -v
+python -m pytest tests -q --junitxml=evaluation/pytest_report.xml
 ```
 
-The tests use Python's `unittest` and `unittest.mock`; application startup, Groq credentials, and a Chroma collection are not needed for this test module. Add focused regression cases alongside the feature they cover and mock network calls to keep tests deterministic.
+Tests use temporary SQLite databases. Groq, embeddings, Chroma, and D-ID are mocked only in isolated unit tests; those results do not count as real RAG evaluation. Run live retrieval and latency measurements separately:
+
+```bash
+python scripts/knowledge_word_count.py
+python scripts/evaluate_rag.py
+python scripts/latency_benchmark.py
+```
+
+The live scripts require the local FastEmbed model, the populated Chroma collection, and valid Groq credentials.

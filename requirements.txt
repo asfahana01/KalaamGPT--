@@ -7,3 +7,4 @@ fastembed>=0.7,<1.0
 
 PyMuPDF4LLM>=0.0.17,<1.0
 gunicorn>=23.0.0
+pytest>=8,<9

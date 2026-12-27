@@ -1,0 +1,31 @@
+{
+  "source_files_used_by_ingest": [
+    "knowledge_base/kalam_data.txt"
+  ],
+  "character_count": 1675867,
+  "whitespace_word_count": 271360,
+  "sha256": "6a9f62a8b53af1f6f43fb90819ebe06566f8759d881c06a3f1ea2ec22fdb6002",
+  "preprocessing": "Python str.split() on the combined source, matching ingest.py",
+  "chunking": {
+    "chunk_size_words": 300,
+    "overlap_words": 50,
+    "step_words": 250,
+    "generated_chunk_count": 1086,
+    "generated_chunk_word_count": 325610,
+    "word_count_added_by_chunk_overlap": 54250,
+    "generated_empty_chunk_count": 0,
+    "generated_exact_duplicate_count": 0
+  },
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "chroma": {
+    "collection": "kalam_knowledge",
+    "distance_metric": "cosine",
+    "reported_document_count": 1086,
+    "retrieved_document_count": 1086,
+    "empty_document_count": 0,
+    "exact_duplicate_document_count": 0,
+    "exact_corpus_chunk_matches": 1086,
+    "corpus_chunk_mismatches": 0,
+    "unexpected_document_ids": []
+  }
+}

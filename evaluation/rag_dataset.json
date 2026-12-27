@@ -1,0 +1,37 @@
+[
+  {
+    "question": "What was Kalam's vision for India?",
+    "expected_source": "A Vision For The New Mellenium",
+    "expected_relevant_passages": [
+      "Vision for a Developed and Prosperous India by 2020"
+    ]
+  },
+  {
+    "question": "What did Kalam say about dreams?",
+    "expected_source": "My Journey Transforming Dreams Into Actions",
+    "expected_relevant_passages": [
+      "Dreams are not those that we see in our sleep; they should be the ones that never let us sleep."
+    ]
+  },
+  {
+    "question": "What does PURA stand for?",
+    "expected_source": "My Journey Transforming Dreams Into Actions",
+    "expected_relevant_passages": [
+      "Providing Urban Amenities in Rural Areas (PURA)"
+    ]
+  },
+  {
+    "question": "What was Kalam's view of scientific thinking?",
+    "expected_source": "My Journey Transforming Dreams Into Actions",
+    "expected_relevant_passages": [
+      "development of the scientific temperament"
+    ]
+  },
+  {
+    "question": "What lesson did Kalam draw from failure?",
+    "expected_source": "Ignited Minds",
+    "expected_relevant_passages": [
+      "I learnt from failures and hardened myself with courage to face them."
+    ]
+  }
+]

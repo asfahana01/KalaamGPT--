@@ -6,6 +6,7 @@ from functools import wraps
 from typing import Any
 
 from flask import Flask, g, jsonify, redirect, render_template, request, session
+from groq import APIError
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from dotenv import load_dotenv
@@ -466,7 +467,12 @@ def get_messages(conversation_id: int):
 @api_login_required
 def chat():
     data = request.get_json(silent=True) or {}
-    user_message = str(data.get("message", "")).strip()
+    if not isinstance(data, dict):
+        return jsonify({"error": "Request body must be a JSON object."}), 400
+    message_value = data.get("message", "")
+    if not isinstance(message_value, str):
+        return jsonify({"error": "Message must be a string."}), 400
+    user_message = message_value.strip()
     conversation_id = data.get("conversation_id")
 
     if not user_message:
@@ -494,7 +500,11 @@ def chat():
         )
 
     append_message(active_id, "user", user_message)
-    ai_response = ask_kalam(user_message)
+    try:
+        ai_response = ask_kalam(user_message)
+    except APIError:
+        app.logger.exception("Groq response generation failed.")
+        return jsonify({"error": "The response provider is temporarily unavailable."}), 502
     append_message(active_id, "assistant", ai_response)
 
     db.commit()
